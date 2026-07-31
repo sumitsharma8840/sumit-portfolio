@@ -91,12 +91,12 @@ const DEFAULT_PORTFOLIO_DATA = {
     }
   ],
   contact: {
-    email: "sumit.sharma.cse@gmail.com",
-    linkedin: "https://linkedin.com/in/sumit-sharma-cse",
-    github: "https://github.com/sumitsharma-dev",
+    email: "sumshar0@gmail.com",
+    linkedin:"https://www.linkedin.com/in/sumit-sharma-cse-ai",
+    github: "https://github.com/sumitsharma8840",
     twitter: "https://twitter.com/sumit_code",
-    leetcode: "https://leetcode.com/sumit_cse",
-    resumeUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    leetcode: "https://leetcode.com/u/sumit_8840/",
+    resumeUrl: "https://files.catbox.moe/rhxk9d.pdf"
   }
 };
 
