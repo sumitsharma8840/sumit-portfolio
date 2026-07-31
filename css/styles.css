@@ -1,0 +1,238 @@
+/* Anti-Gravity 3D Portfolio Theme & Animations - Sumit Sharma */
+
+/* Theme CSS Variables */
+:root, [data-theme='dark'] {
+  --bg-color: #090C14;
+  --bg-gradient: radial-gradient(circle at 50% 20%, #151d30 0%, #090c14 70%);
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-hover-border: rgba(79, 209, 197, 0.5);
+  --text-primary: #F7FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent-cyan: #4FD1C5;
+  --accent-cyan-glow: rgba(79, 209, 197, 0.3);
+  --accent-violet: #A78BFA;
+  --accent-violet-glow: rgba(167, 139, 250, 0.3);
+  --navbar-bg: rgba(9, 12, 20, 0.8);
+  --badge-bg: rgba(79, 209, 197, 0.15);
+  --badge-border: rgba(79, 209, 197, 0.3);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --glare-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme='light'] {
+  --bg-color: #F4F6FB;
+  --bg-gradient: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #F4F6FB 70%);
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(203, 213, 225, 0.8);
+  --card-hover-border: rgba(13, 148, 136, 0.6);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --accent-cyan: #0D9488;
+  --accent-cyan-glow: rgba(13, 148, 136, 0.2);
+  --accent-violet: #7C3AED;
+  --accent-violet-glow: rgba(124, 58, 237, 0.2);
+  --navbar-bg: rgba(244, 246, 251, 0.85);
+  --badge-bg: rgba(13, 148, 136, 0.1);
+  --badge-border: rgba(13, 148, 136, 0.3);
+  --shadow-color: rgba(148, 163, 184, 0.2);
+  --glare-color: rgba(255, 255, 255, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+}
+
+.glass-nav {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* Anti-Gravity Floating Animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-2deg);
+  }
+}
+
+@keyframes float-fast {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-24px) rotate(3deg);
+  }
+}
+
+@keyframes spin-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px var(--accent-cyan-glow), 0 0 30px var(--accent-violet-glow);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 25px var(--accent-cyan-glow), 0 0 50px var(--accent-violet-glow);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 5s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 4s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: spin-orbit 20s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: spin-orbit 25s linear infinite reverse;
+}
+
+.pulse-indicator {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 3D Tilt Card Base */
+.tilt-card-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.tilt-card-inner {
+  transition: transform 0.15s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.tilt-card-inner:hover {
+  border-color: var(--card-hover-border);
+  box-shadow: 0 20px 40px -15px var(--accent-cyan-glow);
+}
+
+.glare-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glare-color) 0%, transparent 60%);
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 0.2s ease;
+}
+
+/* Scroll Reveal Classes */
+.reveal-element {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-element.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Accent Gradients */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
