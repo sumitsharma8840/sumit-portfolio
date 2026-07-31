@@ -818,7 +818,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <span className="text-xs font-mono text-slate-400 block">LinkedIn Profile</span>
-                      <span className="font-medium text-sm sm:text-base">in/sumit-sharma-cse</span>
+                      <span className="font-medium text-sm sm:text-base">{contact.linkedin}</span>
                     </div>
                   </a>
                 )}
@@ -830,7 +830,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <span className="text-xs font-mono text-slate-400 block">GitHub Repositories</span>
-                      <span className="font-medium text-sm sm:text-base">github.com/sumitsharma-dev</span>
+                      <span className="font-medium text-sm sm:text-base">{contact.github}</span>
                     </div>
                   </a>
                 )}
