@@ -952,7 +952,7 @@ const AdminLoginModal = ({ isOpen, onClose, onSuccess }) => {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (passcode.trim() === 'admin' || passcode.trim() === 'sumit123' || passcode.trim() === '') {
+   if (passcode.trim() === 'Sumit@Sumit22') {
       onSuccess();
       onClose();
       setPasscode('');
